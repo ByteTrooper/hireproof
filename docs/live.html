@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hireproof: live roles from hirist</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:940px; margin:0 auto; padding:40px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:31px; line-height:1.15; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:17px; margin:28px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:700px; }
+  .box { border:1px solid var(--line); background:var(--panel); border-radius:12px; padding:18px; margin-top:18px; }
+  label { font:600 11px/1.4 ui-monospace,Menlo,monospace; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
+  input[type=password], input[type=text] { width:100%; margin-top:6px; background:#0e1217; color:var(--text);
+    border:1px solid var(--line); border-radius:8px; padding:10px 12px; font:13px/1.4 ui-monospace,Menlo,monospace; }
+  input:focus { outline:none; border-color:#3d4a5a; }
+  .row { display:grid; grid-template-columns:2fr 1fr; gap:12px; margin-top:10px; }
+  .bar { display:flex; gap:10px; align-items:center; margin-top:14px; flex-wrap:wrap; }
+  button { border:1px solid #2f6fb3; background:#12314f; color:#dceaf8; padding:10px 16px; border-radius:8px;
+           font:600 13px/1 inherit; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  button.ghost { border-color:var(--line); background:var(--panel); color:var(--muted); }
+  .note { font:11px/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; margin-top:10px; }
+  #status { margin-top:16px; font:12px/1.6 ui-monospace,Menlo,monospace; }
+  .ok { color:var(--green); } .bad { color:var(--red); } .warn { color:var(--amber); }
+  pre { background:#0e1217; border:1px solid var(--line); border-radius:8px; padding:12px;
+        font:11px/1.6 ui-monospace,Menlo,monospace; color:#a7b3c2; overflow:auto; max-height:260px; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font:600 11px/1.3 ui-monospace,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  code { font:12px/1.5 ui-monospace,Menlo,monospace; background:#1a2028; padding:1px 5px; border-radius:4px; }
+  @media (max-width:700px){ .row{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">hireproof / live</div>
+  <h1>Ask hirist for live roles.</h1>
+  <p class="sub">Paste the key from the Techground brief page (it starts with <code>tg_</code>), press one button, and this page calls the hirist MCP for real and prints what comes back. The key stays in this tab's memory: it is never stored, never written to a cookie or to storage, and never logged.</p>
+
+  <div class="box">
+    <label for="token">hirist MCP key</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="tg_...">
+    <div class="row">
+      <div>
+        <label for="skills">skills to search for</label>
+        <input id="skills" type="text" autocomplete="off" value="python, fastapi, rag">
+      </div>
+      <div>
+        <label for="city">city</label>
+        <input id="city" type="text" autocomplete="off" value="bengaluru">
+      </div>
+    </div>
+    <div class="bar">
+      <button id="go">Call the MCP</button>
+      <button id="forget" class="ghost">Clear the key</button>
+      <span class="sub" style="font-size:12px" id="route"></span>
+    </div>
+    <div class="note">Direct calls only work if hirist allows cross-origin requests from this page. If it does not, the error below is the browser's own, and the fix is one command: <code>python -m hireproof mcp-proxy</code>, then open <code>http://127.0.0.1:8765/live.html</code>. The proxy runs on your machine and forwards the same call.</div>
+  </div>
+
+  <div id="status"></div>
+  <div id="result"></div>
+
+  <footer>
+    <a href="index.html">Back to the profile</a> &nbsp;/&nbsp;
+    <a href="https://github.com/ByteTrooper/hireproof">source</a>
+    <br>Tools called, in order: <code>initialize</code>, <code>tools/list</code>, then <code>tools/call</code> with <code>search_jobs</code>. The tool names came from a public README of another techground build, not from the server's own docs, so a name mismatch here would be their server answering honestly, not a fake result.
+  </footer>
+</div>
+<script>
+const MCP_URL = "https://www.hirist.com/hiristTechground/mcp";
+const local = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+const ENDPOINT = local ? "/mcp" : MCP_URL;
+document.getElementById('route').textContent = local
+  ? 'calling through the local proxy at /mcp'
+  : 'calling hirist directly; if it fails, use the proxy';
+
+let sessionId = null;
+let token = "";              // in memory only, for this page's lifetime
+let nextId = 1;
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const status = (html) => document.getElementById('status').innerHTML = html;
+
+function decode(raw, ctype) {
+  raw = (raw || "").trim();
+  if (!raw) return {};
+  if ((ctype || "").includes("text/event-stream") || raw.startsWith("event:") || raw.startsWith("data:")) {
+    for (const line of raw.split("\n")) {
+      if (line.startsWith("data:")) {
+        const chunk = line.slice(5).trim();
+        if (chunk && chunk !== "[DONE]") return JSON.parse(chunk);
+      }
+    }
+    throw new Error("the event stream contained no data line");
+  }
+  return JSON.parse(raw);
+}
+
+async function rpc(method, params, notification) {
+  const payload = { jsonrpc: "2.0", method };
+  if (params !== undefined) payload.params = params;
+  if (!notification) payload.id = nextId++;
+  const headers = {
+    "Content-Type": "application/json",
+    "Accept": "application/json, text/event-stream",
+    "MCP-Protocol-Version": "2025-06-18"
+  };
+  if (token) headers["Authorization"] = "Bearer " + token;
+  if (sessionId) headers["Mcp-Session-Id"] = sessionId;
+  const resp = await fetch(ENDPOINT, { method: "POST", headers, body: JSON.stringify(payload) });
+  sessionId = resp.headers.get("Mcp-Session-Id") || sessionId;
+  const text = await resp.text();
+  if (!resp.ok) throw new Error("HTTP " + resp.status + " from the MCP: " + text.slice(0, 400));
+  if (notification) return null;
+  const body = decode(text, resp.headers.get("Content-Type"));
+  if (body.error) throw new Error(JSON.stringify(body.error));
+  return body.result !== undefined ? body.result : body;
+}
+
+function unwrap(result) {
+  if (!result || typeof result !== "object") return result;
+  if (result.structuredContent) return result.structuredContent;
+  for (const block of (result.content || [])) {
+    if (block.type === "text") {
+      try { return JSON.parse(block.text); } catch (e) { return block.text; }
+    }
+  }
+  return result;
+}
+
+function rowsFrom(data) {
+  if (Array.isArray(data)) return data;
+  if (data && typeof data === "object") {
+    for (const key of ["jobs", "results", "items", "data"]) if (Array.isArray(data[key])) return data[key];
+  }
+  return [];
+}
+
+document.getElementById('forget').addEventListener('click', () => {
+  token = "";
+  document.getElementById('token').value = "";
+  sessionId = null;
+  status('<span class="warn">key cleared from this tab</span>');
+  document.getElementById('result').innerHTML = "";
+});
+
+document.getElementById('go').addEventListener('click', async () => {
+  token = document.getElementById('token').value.trim();
+  const skills = document.getElementById('skills').value.split(',').map(s => s.trim()).filter(Boolean);
+  const city = document.getElementById('city').value.trim();
+  const btn = document.getElementById('go');
+  document.getElementById('result').innerHTML = "";
+
+  if (!token) { status('<span class="bad">paste the key first, the one from the Techground brief page</span>'); return; }
+  if (!token.startsWith("tg_")) status('<span class="warn">that key does not start with tg_; sending it anyway so you can see what the server says</span>');
+
+  btn.disabled = true;
+  status('calling <code>initialize</code> ...');
+  try {
+    const init = await rpc("initialize", {
+      protocolVersion: "2025-06-18",
+      capabilities: {},
+      clientInfo: { name: "hireproof", version: "0.1.0" }
+    });
+    await rpc("notifications/initialized", {}, true);
+    const server = (init && init.serverInfo) || {};
+    status('connected to <b>' + esc(server.name || 'the MCP server') + '</b>. listing tools ...');
+
+    const tools = (await rpc("tools/list", {})).tools || [];
+    const names = tools.map(t => t.name);
+    const has = names.includes("search_jobs");
+    status('connected. ' + names.length + ' tools, ' +
+      (has ? '<span class="ok">search_jobs present</span>' : '<span class="bad">no search_jobs tool</span>'));
+
+    if (!has) {
+      document.getElementById('result').innerHTML = '<h2>Tools the server offers</h2><pre>' + esc(names.join("\n")) + '</pre>';
+      return;
+    }
+
+    status('calling <code>search_jobs</code> ...');
+    const args = { limit: 10 };
+    if (skills.length) args.skills = skills;
+    if (city) args.location = city;
+    const raw = unwrap(await rpc("tools/call", { name: "search_jobs", arguments: args }));
+    const rows = rowsFrom(raw);
+
+    if (!rows.length) {
+      status('<span class="warn">the call worked and returned no roles for those filters</span>');
+      document.getElementById('result').innerHTML = '<h2>Raw response</h2><pre>' + esc(JSON.stringify(raw, null, 1).slice(0, 4000)) + '</pre>';
+      return;
+    }
+
+    status('<span class="ok">' + rows.length + ' live roles from hirist</span>');
+    document.getElementById('result').innerHTML = '<h2>Live roles</h2><table><thead><tr><th>role</th><th>company</th><th>location</th></tr></thead><tbody>' +
+      rows.slice(0, 25).map(j => '<tr><td>' + esc(j.title || j.designation || j.job_title || '') + '</td>' +
+        '<td>' + esc(j.company || j.company_name || '') + '</td>' +
+        '<td>' + esc(j.location || j.city || '') + '</td></tr>').join('') + '</tbody></table>' +
+      '<h2 style="margin-top:22px">Raw response, first item</h2><pre>' + esc(JSON.stringify(rows[0], null, 1).slice(0, 3000)) + '</pre>';
+  } catch (err) {
+    const msg = err && err.message ? err.message : String(err);
+    const corsish = /failed to fetch|networkerror|load failed/i.test(msg);
+    status('<span class="bad">the call failed: ' + esc(msg) + '</span>');
+    document.getElementById('result').innerHTML =
+      '<h2>What this means</h2>' +
+      (corsish
+        ? '<p class="sub">The browser could not read the response. That is almost always a cross-origin block on hirist\'s side, not a wrong key. Run <code>python -m hireproof mcp-proxy</code> on the machine and open <code>http://127.0.0.1:8765/live.html</code>: the proxy makes the same call from your machine and hands the answer back.</p>'
+        : '<p class="sub">That is the server answering, and the message above is exactly what it said. Nothing here is simulated.</p>') +
+      '<pre>' + esc(msg) + '</pre>';
+  } finally {
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

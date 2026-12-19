@@ -127,6 +127,12 @@ def cmd_compare(args):
     return 0
 
 
+def cmd_mcp_proxy(args):
+    from .mcp_proxy import serve
+    serve(port=args.port, mcp_url=args.url)
+    return 0
+
+
 def cmd_all(args):
     args.raw = args.raw or "fixtures/github_bytetrooper.json"
     args.claims = args.claims or "fixtures/claims.json"
@@ -181,6 +187,11 @@ def build_parser():
     v = sub.add_parser("verify", help="print the verdict table for a profile")
     v.add_argument("--profile", required=True)
     v.set_defaults(func=cmd_verify)
+
+    px = sub.add_parser("mcp-proxy", help="serve the live page locally and proxy /mcp to hirist")
+    px.add_argument("--port", type=int, default=8765)
+    px.add_argument("--url")
+    px.set_defaults(func=cmd_mcp_proxy)
 
     cmp_ = sub.add_parser("compare", help="two profiles side by side, same artifacts")
     cmp_.add_argument("--left", required=True)
