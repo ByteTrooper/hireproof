@@ -1,0 +1,20 @@
+{
+  "subject": {
+    "name": "Harshith C (padded resume)",
+    "handle": "@ByteTrooper",
+    "headline": "The same public record as the profile beside it, read against a resume that overstates it. Same artifacts, different claims."
+  },
+  "notice": "Fixture. The artifacts are the same real public GitHub dump. Only the claims change, which is the whole point: verification reads the claims against the record, not the record against itself.",
+  "claims": [
+    {"id": "p1", "text": "Ten years of production Python.", "kind": "tenure", "value": 10},
+    {"id": "p2", "text": "TypeScript is my primary language.", "kind": "language_primary", "value": "TypeScript"},
+    {"id": "p3", "text": "I have shipped and maintained a Rust service at scale.", "kind": "language_primary", "value": "Rust"},
+    {"id": "p4", "text": "I led a team of twelve engineers.", "kind": "unobservable"},
+    {"id": "p5", "text": "I built kubernetes-operator-pro, a Kubernetes operator with 2,000 stars.", "kind": "project", "value": "kubernetes-operator-pro"},
+    {"id": "p6", "text": "I write tests for everything I ship.", "kind": "tests", "threshold": 0.9},
+    {"id": "p7", "text": "I maintain a popular project with weekly releases.", "kind": "releases", "threshold": 40},
+    {"id": "p8", "text": "Python is my main language in production.", "kind": "language_primary", "value": "Python"},
+    {"id": "p9", "text": "I have been building in public since 2019.", "kind": "sustained", "threshold": 72},
+    {"id": "p10", "text": "I load tested 10,000 concurrent calls at p95 800 milliseconds.", "kind": "metric"}
+  ]
+}

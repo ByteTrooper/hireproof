@@ -38,3 +38,28 @@ class TestRender(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestCompare(unittest.TestCase):
+    def setUp(self):
+        self.left = json.load(open(os.path.join(ROOT, "docs", "profile.json"), encoding="utf-8"))
+        self.right = json.load(open(os.path.join(ROOT, "docs", "profile_padded.json"), encoding="utf-8"))
+
+    def test_compare_renders_both_profiles(self):
+        html = render.render_compare(self.left, self.right)
+        self.assertNotIn("__COMPARE_JSON__", html)
+        self.assertIn("honest resume", html)
+        self.assertIn("padded resume", html)
+
+    def test_compare_escaping(self):
+        import copy
+        right = copy.deepcopy(self.right)
+        right["checks"][0]["claim"] = "</script><script>alert(1)</script>"
+        self.assertNotIn("</script><script>alert(1)", render.render_compare(self.left, right))
+
+    def test_padded_profile_verifies_fewer_claims(self):
+        def verified(p):
+            return sum(1 for c in p["checks"] if c["verdict"] == "verified")
+        self.assertGreater(verified(self.left), verified(self.right))
+        self.assertGreater(sum(1 for c in self.right["checks"] if c["verdict"] == "contradicted"),
+                           sum(1 for c in self.left["checks"] if c["verdict"] == "contradicted"))

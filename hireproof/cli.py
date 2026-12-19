@@ -9,6 +9,7 @@
 
 import argparse
 import json
+import os
 import sys
 
 from . import claims as claims_mod
@@ -115,6 +116,17 @@ def cmd_jobs(args):
     return 0
 
 
+def cmd_compare(args):
+    left = json.load(open(args.left, encoding="utf-8"))
+    right = json.load(open(args.right, encoding="utf-8"))
+    html = render_mod.render_compare(left, right)
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+    with open(args.out, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"wrote {args.out}: {left['score']['total']} beside {right['score']['total']}")
+    return 0
+
+
 def cmd_all(args):
     args.raw = args.raw or "fixtures/github_bytetrooper.json"
     args.claims = args.claims or "fixtures/claims.json"
@@ -125,7 +137,19 @@ def cmd_all(args):
         return rc
     args.profile = profile_out
     args.out = args.page or "docs/index.html"
-    return cmd_render(args)
+    rc = cmd_render(args)
+    if rc:
+        return rc
+
+    padded_raw = args.raw
+    padded_claims = "fixtures/claims_padded.json"
+    padded_out = "docs/profile_padded.json"
+    args.claims = padded_claims
+    args.out = padded_out
+    rc = cmd_build(args)
+    if rc:
+        return rc
+    return cmd_compare(argparse.Namespace(left=profile_out, right=padded_out, out="docs/compare.html"))
 
 
 def build_parser():
@@ -157,6 +181,12 @@ def build_parser():
     v = sub.add_parser("verify", help="print the verdict table for a profile")
     v.add_argument("--profile", required=True)
     v.set_defaults(func=cmd_verify)
+
+    cmp_ = sub.add_parser("compare", help="two profiles side by side, same artifacts")
+    cmp_.add_argument("--left", required=True)
+    cmp_.add_argument("--right", required=True)
+    cmp_.add_argument("--out", required=True)
+    cmp_.set_defaults(func=cmd_compare)
 
     j = sub.add_parser("jobs", help="live roles for a skill set, from the hirist MCP")
     j.add_argument("--skills", help="comma separated")

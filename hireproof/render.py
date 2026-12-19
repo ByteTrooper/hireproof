@@ -8,6 +8,7 @@ import json
 import os
 
 TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "template.html")
+COMPARE_TEMPLATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "compare.html")
 
 
 def render(profile, template_path=None):
@@ -15,6 +16,14 @@ def render(profile, template_path=None):
         html = f.read()
     payload = json.dumps(profile, ensure_ascii=False).replace("</", "<\\/")
     return html.replace("__PROFILE_JSON__", payload)
+
+
+def render_compare(left, right, template_path=None):
+    """Two profiles side by side: the same artifacts read against two resumes."""
+    with open(template_path or COMPARE_TEMPLATE, encoding="utf-8") as f:
+        html = f.read()
+    payload = json.dumps({"left": left, "right": right}, ensure_ascii=False).replace("</", "<\\/")
+    return html.replace("__COMPARE_JSON__", payload)
 
 
 def render_to_file(profile, out_path, template_path=None):
