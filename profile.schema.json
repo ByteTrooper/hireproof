@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "hireproof profile",
+  "type": "object",
+  "required": ["schema_version", "subject", "sources", "facts", "checks", "score"],
+  "properties": {
+    "schema_version": {"type": "string", "enum": ["1.0"]},
+    "subject": {
+      "type": "object",
+      "required": ["name", "handle"],
+      "properties": {
+        "name": {"type": "string"},
+        "handle": {"type": "string"},
+        "headline": {"type": "string"}
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "label", "fetched_at"],
+        "properties": {
+          "kind": {"type": "string"},
+          "label": {"type": "string"},
+          "url": {"type": "string"},
+          "fetched_at": {"type": "string"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "facts": {
+      "type": "object",
+      "required": ["repo_count", "code_repo_count", "language_share"],
+      "properties": {
+        "repo_count": {"type": "integer", "minimum": 0},
+        "code_repo_count": {"type": "integer", "minimum": 0},
+        "recent_code_repos": {"type": "integer", "minimum": 0},
+        "repos_with_tests": {"type": "integer", "minimum": 0},
+        "repos_with_ci": {"type": "integer", "minimum": 0},
+        "release_count": {"type": "integer", "minimum": 0},
+        "distinct_months": {"type": "integer", "minimum": 0},
+        "first_month": {"type": ["string", "null"]},
+        "last_month": {"type": ["string", "null"]},
+        "language_share": {"type": "object"}
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "claim", "verdict", "confidence", "reason"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "claim": {"type": "string"},
+          "kind": {"type": "string"},
+          "verdict": {"type": "string", "enum": ["verified", "unverified", "contradicted"]},
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "reason": {"type": "string"},
+          "settling_evidence": {"type": "string"},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": {"type": "string"},
+                "url": {"type": "string"},
+                "excerpt": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "required": ["total", "dimensions"],
+      "properties": {
+        "total": {"type": "number", "minimum": 0, "maximum": 100},
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "value", "weight"],
+            "properties": {
+              "id": {"type": "string"},
+              "label": {"type": "string"},
+              "value": {"type": "number", "minimum": 0, "maximum": 100},
+              "weight": {"type": "number", "minimum": 0, "maximum": 1},
+              "detail": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}
