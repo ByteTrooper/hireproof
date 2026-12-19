@@ -54,7 +54,7 @@
   <div class="cols" id="cols"></div>
 
   <h2>Line by line</h2>
-  <p class="sub">Left is the honest resume, right is the padded one. Where the padded version is contradicted, the record wins and the conflicting numbers are printed.</p>
+  <p class="sub">Each column lists its own claims in its own order. They are deliberately not paired row by row: two different resumes do not line up, and pretending they do would invent a correspondence. Read down one column at a time.</p>
   <table id="table"></table>
 
   <footer>
@@ -83,16 +83,16 @@ document.getElementById('cols').innerHTML = [['left', 'honest resume'], ['right'
     '</div></div>';
 }).join('');
 
-const rows = [];
-const max = Math.max(D.left.checks.length, D.right.checks.length);
-for (let i = 0; i < max; i++) {
-  const l = D.left.checks[i], r = D.right.checks[i];
-  const cell = (c) => c ? '<span class="pill ' + c.verdict + '">' + c.verdict + '</span><div class="why" style="margin-top:6px">' + esc(c.reason) + '</div>' : '';
-  rows.push('<tr><td style="width:34%"><div>' + esc((l || r).claim) + '</div></td>' +
-            '<td style="width:33%">' + cell(l) + '</td><td style="width:33%">' + cell(r) + '</td></tr>');
-}
+// Each column lists its own claims. Pairing them by index would invent a
+// correspondence between two different resumes and mislead on every row.
+const cell = (c) => '<div style="margin-bottom:14px">' +
+  '<span class="pill ' + c.verdict + '">' + c.verdict + '</span>' +
+  '<div style="margin-top:6px">' + esc(c.claim) + '</div>' +
+  '<div class="why" style="margin-top:4px">' + esc(c.reason) + '</div></div>';
 document.getElementById('table').innerHTML =
-  '<thead><tr><th>claim</th><th>honest</th><th>padded</th></tr></thead><tbody>' + rows.join('') + '</tbody>';
+  '<thead><tr><th>honest resume</th><th>padded resume</th></tr></thead><tbody><tr>' +
+  '<td style="width:50%">' + D.left.checks.map(cell).join('') + '</td>' +
+  '<td style="width:50%">' + D.right.checks.map(cell).join('') + '</td></tr></tbody>';
 </script>
 </body>
 </html>
