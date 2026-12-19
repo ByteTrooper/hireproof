@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hireproof</title>
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #12161b;
+    --panel-2: #161b22;
+    --line: #232a33;
+    --text: #e6edf3;
+    --muted: #8b96a5;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --accent: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 40px 22px 80px; }
+  .eyebrow {
+    font: 600 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--accent);
+  }
+  h1 { font-size: 34px; line-height: 1.15; margin: 14px 0 6px; letter-spacing: -.02em; }
+  h2 { font-size: 18px; margin: 44px 0 14px; letter-spacing: -.01em; }
+  h3 { font-size: 14px; margin: 0 0 8px; color: var(--muted); font-weight: 600;
+       letter-spacing: .06em; text-transform: uppercase; }
+  p { margin: 0 0 10px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .sub { color: var(--muted); max-width: 660px; }
+  .meta { font: 12px/1.6 ui-monospace, Menlo, monospace; color: var(--muted); margin-top: 16px; }
+  .meta span + span:before { content: "  /  "; color: #38414d; }
+
+  .grid { display: grid; gap: 12px; }
+  .scorecard {
+    margin-top: 26px; display: grid; grid-template-columns: 190px 1fr; gap: 24px;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px;
+  }
+  .bignum { font: 700 54px/1 ui-monospace, Menlo, monospace; letter-spacing: -.03em; }
+  .bignum small { font-size: 16px; color: var(--muted); font-weight: 400; }
+  .verdicts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; align-content: center; }
+  .vbox { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: var(--panel-2); }
+  .vbox .n { font: 700 22px/1 ui-monospace, Menlo, monospace; }
+  .vbox .l { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .verified .n { color: var(--green); }
+  .unverified .n { color: var(--amber); }
+  .contradicted .n { color: var(--red); }
+
+  .dims { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 22px; margin-top: 14px; }
+  .dim { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .dim .row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .dim .name { font-size: 13px; }
+  .dim .val { font: 600 13px/1 ui-monospace, Menlo, monospace; color: var(--muted); }
+  .bar { height: 4px; background: #1d242c; border-radius: 3px; margin: 8px 0 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+  .dim .detail { font: 11px/1.5 ui-monospace, Menlo, monospace; color: #6f7b8a; }
+
+  .tabs { display: flex; gap: 8px; margin: 18px 0 14px; flex-wrap: wrap; }
+  .tab {
+    border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+    padding: 6px 12px; border-radius: 999px; font-size: 13px; cursor: pointer;
+  }
+  .tab[aria-pressed="true"] { color: var(--text); border-color: #3b4552; background: var(--panel-2); }
+
+  .claim {
+    border: 1px solid var(--line); border-left-width: 3px; border-radius: 10px;
+    background: var(--panel); padding: 14px 16px; margin-bottom: 10px;
+  }
+  .claim.verified { border-left-color: var(--green); }
+  .claim.unverified { border-left-color: var(--amber); }
+  .claim.contradicted { border-left-color: var(--red); }
+  .claim .top { display: flex; gap: 10px; align-items: center; margin-bottom: 6px; flex-wrap: wrap; }
+  .pill {
+    font: 600 10px/1 ui-monospace, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase;
+    padding: 4px 7px; border-radius: 5px; border: 1px solid;
+  }
+  .pill.verified { color: var(--green); border-color: #1c4429; background: #10251a; }
+  .pill.unverified { color: var(--amber); border-color: #4a3a12; background: #241d0c; }
+  .pill.contradicted { color: var(--red); border-color: #52201d; background: #2a1210; }
+  .conf { font: 11px/1 ui-monospace, Menlo, monospace; color: var(--muted); }
+  .claim .text { font-weight: 600; }
+  .claim .why { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .ev { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #202730; }
+  .ev .item { font: 12px/1.6 ui-monospace, Menlo, monospace; color: #93a0b0; margin-bottom: 6px; }
+  .ev .item b { color: #c6d2df; font-weight: 600; }
+  .settle { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .settle b { color: #b9c5d3; font-weight: 600; }
+
+  .method { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 20px; }
+  .method ol { margin: 8px 0 0 18px; padding: 0; color: var(--muted); }
+  .method li { margin-bottom: 6px; }
+  code { font: 12px/1.5 ui-monospace, Menlo, monospace; background: #1a2028; padding: 1px 5px; border-radius: 4px; }
+  footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
+           font: 12px/1.7 ui-monospace, Menlo, monospace; color: #6f7b8a; }
+  @media (max-width: 720px) {
+    .scorecard { grid-template-columns: 1fr; }
+    .dims { grid-template-columns: 1fr; }
+    h1 { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">hireproof</div>
+  <h1 id="name"></h1>
+  <p class="sub" id="headline"></p>
+  <div class="meta" id="meta"></div>
+
+  <div class="scorecard">
+    <div>
+      <div class="bignum"><span id="total"></span><small>/100</small></div>
+      <div class="meta" style="margin-top:8px">artifact score</div>
+    </div>
+    <div class="verdicts" id="verdicts"></div>
+  </div>
+
+  <h2>How the score is built</h2>
+  <div class="dims" id="dims"></div>
+
+  <h2>Claims, checked</h2>
+  <p class="sub">Every line the candidate asserts, next to what a reader can open and confirm. Unverified is not a lie. It is a claim that rests on their word, and a reader deserves to know which is which.</p>
+  <div class="tabs" id="tabs"></div>
+  <div id="claims"></div>
+
+  <h2>Method</h2>
+  <div class="method">
+    <p>Each claim is routed by kind to one verifier. A verifier reads only the aggregate facts from the source and returns one of three verdicts.</p>
+    <ol>
+      <li><b>Verified</b>: a public artifact directly supports the claim, and the artifact is linked.</li>
+      <li><b>Unverified</b>: nothing public supports it and nothing public refutes it. The page says what evidence would settle it.</li>
+      <li><b>Contradicted</b>: public evidence conflicts with the claim, and the conflicting numbers are shown.</li>
+    </ol>
+    <p style="margin-top:12px">The score is a weighted sum of six ratios. Weights live in <code>hireproof/score.py</code> and are meant to be argued with: shipped 0.18, tested 0.18, sustained 0.14, breadth 0.08, documented 0.07, verified 0.35. Nothing here is a model output. Every number can be recomputed from the source dump in <code>fixtures/</code>.</p>
+  </div>
+
+  <footer id="footer"></footer>
+</div>
+
+<script id="profile-data" type="application/json">__PROFILE_JSON__</script>
+<script>
+const P = JSON.parse(document.getElementById('profile-data').textContent);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const counts = {verified: 0, unverified: 0, contradicted: 0};
+P.checks.forEach(c => counts[c.verdict] = (counts[c.verdict] || 0) + 1);
+
+document.getElementById('name').textContent = P.subject.name;
+document.getElementById('headline').textContent = P.subject.headline || '';
+document.getElementById('total').textContent = P.score.total;
+
+document.getElementById('meta').innerHTML = [
+  '<span>' + esc(P.subject.handle) + '</span>',
+  '<span>' + P.checks.length + ' claims checked</span>',
+  '<span>' + P.sources.length + ' source' + (P.sources.length === 1 ? '' : 's') + '</span>',
+  '<span>generated ' + esc((P.subject.generated_at || '').slice(0, 16).replace('T', ' ')) + '</span>'
+].join('');
+
+document.getElementById('verdicts').innerHTML = ['verified', 'unverified', 'contradicted'].map(v =>
+  '<div class="vbox ' + v + '"><div class="n">' + (counts[v] || 0) + '</div><div class="l">' +
+  v.charAt(0).toUpperCase() + v.slice(1) + '</div></div>').join('');
+
+document.getElementById('dims').innerHTML = P.score.dimensions.map(d =>
+  '<div class="dim"><div class="row"><span class="name">' + esc(d.label) +
+  '</span><span class="val">' + d.value.toFixed(1) + ' x ' + d.weight.toFixed(2) + '</span></div>' +
+  '<div class="bar"><i style="width:' + Math.min(100, d.value) + '%"></i></div>' +
+  '<div class="detail">' + esc(d.detail) + '</div></div>').join('');
+
+const tabs = [['all', 'All ' + P.checks.length], ['verified', 'Verified ' + counts.verified],
+              ['unverified', 'Unverified ' + counts.unverified], ['contradicted', 'Contradicted ' + counts.contradicted]];
+const tabsEl = document.getElementById('tabs');
+tabsEl.innerHTML = tabs.map(([k, label], i) =>
+  '<button class="tab" data-k="' + k + '" aria-pressed="' + (i === 0) + '">' + label + '</button>').join('');
+
+function renderClaims(filter) {
+  const list = P.checks.filter(c => filter === 'all' || c.verdict === filter);
+  document.getElementById('claims').innerHTML = list.map(c => {
+    const ev = (c.evidence || []).map(e =>
+      '<div class="item"><b>' + esc(e.label) + '</b>' + (e.excerpt ? ': ' + esc(e.excerpt) : '') +
+      (e.url ? ' <a href="' + esc(e.url) + '" target="_blank" rel="noopener">open</a>' : '') + '</div>').join('');
+    return '<div class="claim ' + c.verdict + '">' +
+      '<div class="top"><span class="pill ' + c.verdict + '">' + c.verdict + '</span>' +
+      '<span class="conf">confidence ' + Number(c.confidence).toFixed(2) + ' / kind ' + esc(c.kind) + '</span></div>' +
+      '<div class="text">' + esc(c.claim) + '</div>' +
+      '<div class="why">' + esc(c.reason) + '</div>' +
+      (ev ? '<div class="ev">' + ev + '</div>' : '') +
+      (c.settling_evidence ? '<div class="settle"><b>What would settle it:</b> ' + esc(c.settling_evidence) + '</div>' : '') +
+      '</div>';
+  }).join('') || '<p class="sub">Nothing in this category.</p>';
+}
+renderClaims('all');
+tabsEl.addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  [...tabsEl.querySelectorAll('.tab')].forEach(t => t.setAttribute('aria-pressed', String(t === b)));
+  renderClaims(b.dataset.k);
+});
+
+document.getElementById('footer').innerHTML =
+  'Sources: ' + P.sources.map(s => (s.url ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a>' : esc(s.label)) + ' (' + esc((s.fetched_at || '').slice(0, 10)) + ')').join(', ') +
+  '<br>' + esc(P.notice || '') +
+  '<br>Built by <a href="https://github.com/ByteTrooper/hireproof">hireproof</a>. Public artifacts only. Nothing here is scraped from a private profile.';
+</script>
+</body>
+</html>
