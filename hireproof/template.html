@@ -99,6 +99,11 @@
   code { font: 12px/1.5 ui-monospace, Menlo, monospace; background: #1a2028; padding: 1px 5px; border-radius: 4px; }
   footer { margin-top: 46px; padding-top: 18px; border-top: 1px solid var(--line);
            font: 12px/1.7 ui-monospace, Menlo, monospace; color: #6f7b8a; }
+
+  .audio { display:flex; gap:14px; align-items:center; margin-top:16px; border:1px solid var(--line);
+           background:var(--panel); border-radius:10px; padding:12px 14px; flex-wrap:wrap; }
+  .audio audio { height:36px; width:320px; max-width:100%; }
+  .audio .cap { font:11px/1.6 ui-monospace,Menlo,monospace; color:#6f7b8a; max-width:520px; }
   @media (max-width: 720px) {
     .scorecard { grid-template-columns: 1fr; }
     .dims { grid-template-columns: 1fr; }
@@ -122,6 +127,11 @@
   </div>
 
   <p class="sub" style="margin-top:18px"><a href="compare.html">Same record, two resumes</a>: this profile beside a padded one, built from the same artifacts, to show what verification does when the claims overstate the record.</p>
+
+  <div class="audio">
+    <audio controls preload="none" src="audio/contradiction.mp3"></audio>
+    <div class="cap">A spoken read of the contradicted claim below, 14 seconds. Voice generated with ElevenLabs before the event and committed as <code>docs/audio/contradiction.mp3</code>. The clip is a file, not a call: nothing is generated when this page loads.</div>
+  </div>
 
   <h2>How the score is built</h2>
   <div class="dims" id="dims"></div>
