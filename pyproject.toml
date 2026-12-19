@@ -7,7 +7,7 @@ name = "hireproof"
 version = "0.1.0"
 description = "A candidate profile generated from artifacts that can be checked."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Harshith C"}]
 keywords = ["hiring", "recruiting", "resume", "verification", "github"]

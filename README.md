@@ -54,7 +54,7 @@ Nothing here is a model output. Every figure can be recomputed from `fixtures/gi
 python3 -m hireproof all --name "Your Name" --handle "@you"
 ```
 
-That reads `fixtures/github_bytetrooper.json` and `fixtures/claims.json`, writes `docs/profile.json`, and renders `docs/index.html`. Python 3.9 or newer, standard library only, no install step.
+That reads `fixtures/github_bytetrooper.json` and `fixtures/claims.json`, writes `docs/profile.json`, and renders `docs/index.html`. Python 3.10 or newer, standard library only, no install step.
 
 To run it on a different person:
 
