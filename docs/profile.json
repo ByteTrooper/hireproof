@@ -1,0 +1,223 @@
+{
+ "schema_version": "1.0",
+ "subject": {
+  "name": "Harshith C",
+  "handle": "@ByteTrooper",
+  "headline": "Voice and agent backend engineer in Bengaluru. This page was generated from his own public repositories as a fixture, so every number on it is real.",
+  "generated_at": "2026-12-19T08:27:08Z"
+ },
+ "sources": [
+  {
+   "kind": "github",
+   "label": "github.com/ByteTrooper public repositories",
+   "url": "https://github.com/ByteTrooper",
+   "fetched_at": "2026-12-19T08:26:04Z",
+   "note": "Public repositories only, forks excluded, read from the GitHub API."
+  }
+ ],
+ "facts": {
+  "repo_count": 65,
+  "code_repo_count": 52,
+  "recent_code_repos": 37,
+  "repos_with_tests": 32,
+  "repos_with_ci": 29,
+  "release_count": 2,
+  "distinct_months": 14,
+  "first_month": "2023-05",
+  "last_month": "2026-12",
+  "language_share": {
+   "Python": 45.1,
+   "HTML": 27.2,
+   "JavaScript": 19.9,
+   "Jupyter Notebook": 4.0,
+   "CSS": 3.2,
+   "Shell": 0.3,
+   "Rust": 0.2,
+   "TypeScript": 0.1,
+   "Dockerfile": 0.0,
+   "Makefile": 0.0
+  }
+ },
+ "checks": [
+  {
+   "claim_id": "c1",
+   "claim": "Python is my main language in production.",
+   "kind": "language_primary",
+   "verdict": "verified",
+   "confidence": 0.9,
+   "reason": "Python is 45.1% of public code by bytes.",
+   "evidence": [
+    {
+     "label": "ByteTrooper public repositories, language bytes",
+     "url": "https://github.com/ByteTrooper",
+     "excerpt": "Python is 45.1% of 3671756 bytes across 65 public repos."
+    }
+   ],
+   "settling_evidence": ""
+  },
+  {
+   "claim_id": "c2",
+   "claim": "I write tests for the services I build.",
+   "kind": "tests",
+   "verdict": "verified",
+   "confidence": 0.85,
+   "reason": "32 of 52 code repos contain tests, above the 40% bar.",
+   "evidence": [
+    {
+     "label": "Repository file trees",
+     "url": "https://github.com/ByteTrooper?tab=repositories",
+     "excerpt": "32 of 52 code repos carry test files (61.5%), 29 run CI."
+    }
+   ],
+   "settling_evidence": ""
+  },
+  {
+   "claim_id": "c3",
+   "claim": "I ship versioned releases of my work.",
+   "kind": "releases",
+   "verdict": "verified",
+   "confidence": 0.75,
+   "reason": "2 tagged releases exist in the public record.",
+   "evidence": [
+    {
+     "label": "Repository releases",
+     "url": "https://github.com/ByteTrooper?tab=repositories",
+     "excerpt": "2 tagged releases across 65 public repos."
+    }
+   ],
+   "settling_evidence": "More releases with changelogs would raise confidence."
+  },
+  {
+   "claim_id": "c4",
+   "claim": "I have been building in public since 2023.",
+   "kind": "sustained",
+   "verdict": "verified",
+   "confidence": 0.6,
+   "reason": "Commits span 44 months, 2023-05 to 2026-12, with activity in 14 of those months.",
+   "evidence": [
+    {
+     "label": "Commit history",
+     "url": "https://github.com/ByteTrooper",
+     "excerpt": "Commits span 44 months, 2023-05 to 2026-12, with activity in 14 of them."
+    }
+   ],
+   "settling_evidence": ""
+  },
+  {
+   "claim_id": "c5",
+   "claim": "I built and maintain a Hindi voice bot that runs locally.",
+   "kind": "project",
+   "verdict": "verified",
+   "confidence": 0.95,
+   "reason": "Public repository local-hindi-voice-bot exists and can be opened.",
+   "evidence": [
+    {
+     "label": "local-hindi-voice-bot",
+     "url": "https://github.com/ByteTrooper/local-hindi-voice-bot",
+     "excerpt": "Python, last push 2026-12-05, 0 stars, tests: False, CI: True."
+    }
+   ],
+   "settling_evidence": ""
+  },
+  {
+   "claim_id": "c6",
+   "claim": "TypeScript is my primary language.",
+   "kind": "language_primary",
+   "verdict": "contradicted",
+   "confidence": 0.7,
+   "reason": "TypeScript is only 0.1% of public code. Python leads at 45.1%, so the claim inverts the record.",
+   "evidence": [
+    {
+     "label": "ByteTrooper public repositories, language bytes",
+     "url": "https://github.com/ByteTrooper",
+     "excerpt": "TypeScript is 0.1% of 3671756 bytes across 65 public repos."
+    }
+   ],
+   "settling_evidence": ""
+  },
+  {
+   "claim_id": "c7",
+   "claim": "I ran a load test at 200 concurrent calls, p95 latency 1.5 seconds.",
+   "kind": "metric",
+   "verdict": "unverified",
+   "confidence": 0.5,
+   "reason": "A number stated in prose. Nothing in the public record measures it, so it cannot be checked without the benchmark or the dashboard.",
+   "evidence": [],
+   "settling_evidence": "A committed benchmark script with its output, or a public dashboard."
+  },
+  {
+   "claim_id": "c8",
+   "claim": "I led a team of five engineers.",
+   "kind": "unobservable",
+   "verdict": "unverified",
+   "confidence": 0.5,
+   "reason": "Not observable from artifacts. It may well be true, and this page does not claim otherwise, but nothing here can confirm it.",
+   "evidence": [],
+   "settling_evidence": "A reference who will confirm it, or an artifact that names the person."
+  },
+  {
+   "claim_id": "c9",
+   "claim": "Six years of Python in production.",
+   "kind": "tenure",
+   "verdict": "unverified",
+   "confidence": 0.5,
+   "reason": "The public record covers 3.7 years (2023-05 to 2026-12). The other 2.3 years happened somewhere this source cannot see, so the claim stays on their word.",
+   "evidence": [
+    {
+     "label": "Public commit history",
+     "url": "https://github.com/ByteTrooper",
+     "excerpt": "Earliest and latest commit by this account span 44 months, 2023-05 to 2026-12."
+    }
+   ],
+   "settling_evidence": "A reference, a letter, or a public artifact from the earlier period."
+  }
+ ],
+ "score": {
+  "total": 69.3,
+  "dimensions": [
+   {
+    "id": "shipped",
+    "label": "Shipped recently",
+    "value": 100.0,
+    "weight": 0.18,
+    "detail": "37 code repos pushed in the last 120 days, ceiling 8"
+   },
+   {
+    "id": "tested",
+    "label": "Tested",
+    "value": 59.8,
+    "weight": 0.18,
+    "detail": "32 of 52 code repos have tests, 29 have CI (tests weighted 0.7, CI 0.3)"
+   },
+   {
+    "id": "sustained",
+    "label": "Sustained over time",
+    "value": 58.3,
+    "weight": 0.14,
+    "detail": "14 active months, ceiling 24"
+   },
+   {
+    "id": "breadth",
+    "label": "Language breadth",
+    "value": 75.0,
+    "weight": 0.08,
+    "detail": "3 languages above 5% of bytes, ceiling 4"
+   },
+   {
+    "id": "documented",
+    "label": "Documented",
+    "value": 98.1,
+    "weight": 0.07,
+    "detail": "51 of 52 code repos have a README"
+   },
+   {
+    "id": "verified",
+    "label": "Claims verified",
+    "value": 55.6,
+    "weight": 0.35,
+    "detail": "5 of 9 claims verified by a public artifact"
+   }
+  ]
+ },
+ "notice": "Fixture profile. Built from Harshith's own public GitHub so the page carries real numbers instead of invented ones. Point the tool at any handle to rebuild it."
+}

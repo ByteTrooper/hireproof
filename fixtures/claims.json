@@ -1,0 +1,62 @@
+{
+  "subject": {
+    "name": "Harshith C",
+    "handle": "@ByteTrooper",
+    "headline": "Voice and agent backend engineer in Bengaluru. This page was generated from his own public repositories as a fixture, so every number on it is real."
+  },
+  "notice": "Fixture profile. Built from Harshith's own public GitHub so the page carries real numbers instead of invented ones. Point the tool at any handle to rebuild it.",
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Python is my main language in production.",
+      "kind": "language_primary",
+      "value": "Python"
+    },
+    {
+      "id": "c2",
+      "text": "I write tests for the services I build.",
+      "kind": "tests",
+      "threshold": 0.4
+    },
+    {
+      "id": "c3",
+      "text": "I ship versioned releases of my work.",
+      "kind": "releases",
+      "threshold": 1
+    },
+    {
+      "id": "c4",
+      "text": "I have been building in public since 2023.",
+      "kind": "sustained",
+      "threshold": 18
+    },
+    {
+      "id": "c5",
+      "text": "I built and maintain a Hindi voice bot that runs locally.",
+      "kind": "project",
+      "value": "local-hindi-voice-bot"
+    },
+    {
+      "id": "c6",
+      "text": "TypeScript is my primary language.",
+      "kind": "language_primary",
+      "value": "TypeScript"
+    },
+    {
+      "id": "c7",
+      "text": "I ran a load test at 200 concurrent calls, p95 latency 1.5 seconds.",
+      "kind": "metric"
+    },
+    {
+      "id": "c8",
+      "text": "I led a team of five engineers.",
+      "kind": "unobservable"
+    },
+    {
+      "id": "c9",
+      "text": "Six years of Python in production.",
+      "kind": "tenure",
+      "value": 6
+    }
+  ]
+}
