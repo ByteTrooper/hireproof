@@ -84,7 +84,7 @@ python3 -m unittest discover -s tests
 
 Honest list, because a demo that hides its seams is not a demo.
 
-- **The hirist MCP adapter is a stub.** `hireproof/mcp_adapter.py` defines the `EvidenceSource` interface and a `HiristMCPAdapter` that raises `NotImplementedError` with instructions. The MCP credentials were handed out at the venue door and were not available during the build, so the tool names were not guessed. GitHub is the only live source today. Swapping in the MCP means implementing one `fetch()` that returns `{"login", "fetched_at", "repos"}`.
+- **The hirist MCP adapter is written against a documented surface, not a tested one.** `hireproof/mcp_client.py` is a real Streamable HTTP client (JSON-RPC, Bearer key, SSE or JSON responses, session id handling) with no SDK. `hireproof/mcp_adapter.py` calls `search_jobs`, `get_job` and `match_jobs_to_candidate`, and records the server's own scoring weights (skills 45, experience 20, location 15, pay 12, role 8). The tool names came from the public README of another techground build (github.com/Lokendra-egov/fairshot, read 19 December 2026), not from the server itself: the credential is handed out at the venue door and was not available here. So the adapter raises with instructions when there is no token, and it is untested against the live endpoint. `python -m hireproof jobs --skills python --city bengaluru` is the command that would use it.
 - **The demo profile is a fixture.** It is built from a real public GitHub account, so the numbers are real, but it is committed as a fixture rather than fetched on page load. The page says so in its footer.
 - **No LLM anywhere.** Verification is deterministic rules over counted facts. There is no model call in the build, the score or the page, which is why it runs offline and gives the same answer twice.
 - **Claims are supplied, not inferred.** The tool does not read a resume PDF and invent claims. You give it the claims you want checked. Resume parsing is a separate problem and pretending otherwise would be the exact sin this tool exists to catch.
@@ -100,7 +100,8 @@ hireproof/
   schema.py         build and validate the profile document
   render.py         embed the profile in a static page
   github_source.py  read public GitHub into the raw shape
-  mcp_adapter.py    the seam for a hiring platform source (stub)
+  mcp_client.py     a small MCP client over Streamable HTTP
+  mcp_adapter.py    the hirist MCP adapter, documented surface, untested live
   cli.py            fetch, build, verify, render, all
 profile.schema.json JSON Schema for the profile document
 fixtures/           raw GitHub dump and the claims being checked

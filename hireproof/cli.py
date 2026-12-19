@@ -96,6 +96,25 @@ def cmd_fetch(args):
     return 0
 
 
+def cmd_jobs(args):
+    from .mcp_adapter import HiristMCPAdapter
+    from .mcp_client import MCPError
+    adapter = HiristMCPAdapter()
+    try:
+        jobs = adapter.search(skills=args.skills.split(",") if args.skills else None,
+                              city=args.city, limit=args.limit)
+    except MCPError as exc:
+        print(f"hirist MCP unavailable: {exc}", file=sys.stderr)
+        return 3
+    if args.json:
+        print(json.dumps(jobs, indent=1))
+        return 0
+    for j in jobs:
+        print(f"{j['company'] or '?':<22} {j['title'][:44]:<44} {j['location'][:18]:<18} {j['id']}")
+    print(f"\n{len(jobs)} live roles from the hirist MCP")
+    return 0
+
+
 def cmd_all(args):
     args.raw = args.raw or "fixtures/github_bytetrooper.json"
     args.claims = args.claims or "fixtures/claims.json"
@@ -138,6 +157,13 @@ def build_parser():
     v = sub.add_parser("verify", help="print the verdict table for a profile")
     v.add_argument("--profile", required=True)
     v.set_defaults(func=cmd_verify)
+
+    j = sub.add_parser("jobs", help="live roles for a skill set, from the hirist MCP")
+    j.add_argument("--skills", help="comma separated")
+    j.add_argument("--city")
+    j.add_argument("--limit", type=int, default=10)
+    j.add_argument("--json", action="store_true")
+    j.set_defaults(func=cmd_jobs)
 
     a = sub.add_parser("all", help="build then render")
     a.add_argument("--raw")
