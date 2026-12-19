@@ -80,6 +80,20 @@ python3 -m unittest discover -s tests
 
 42 tests, standard library `unittest`, no network. They cover the aggregation maths, every verifier including the contradiction path, the scoring formula with exact expected numbers, schema validation, the render step and the CLI end to end.
 
+## Where the numbers come from
+
+Every figure on the page marked as hirist data is real output from the hirist MCP, pulled once with a
+script that runs locally and committed as JSON. The key is read from the `HIRIST_TOKEN` environment
+variable at pull time and is never written to a file, a commit, a page or a log line. Nothing on any
+page calls the MCP at load time.
+
+```bash
+HIRIST_TOKEN=tg_... python3 docs/roles.json was pulled with `search_jobs`; the command is recorded in the commit message   # refresh the data
+```
+
+Jobs, skills, salaries and application outcomes are real. Company, institute and person names in that
+dataset are fictional, and are shown exactly as they came back. Say that out loud in the demo.
+
 ## What is mocked
 
 Honest list, because a demo that hides its seams is not a demo.

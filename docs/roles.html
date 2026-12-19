@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hireproof: live roles</title>
+<style>
+  :root { --bg:#0b0d10; --panel:#12161b; --panel-2:#161b22; --line:#232a33; --text:#e6edf3;
+          --muted:#8b96a5; --green:#3fb950; --amber:#d29922; --red:#f85149; --accent:#58a6ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:15px/1.6 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:1000px; margin:0 auto; padding:44px 22px 80px; }
+  .eyebrow { font:600 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.16em;
+             text-transform:uppercase; color:var(--accent); }
+  h1 { font-size:32px; line-height:1.15; margin:14px 0 8px; letter-spacing:-.02em; }
+  h2 { font-size:18px; margin:36px 0 10px; }
+  p { margin:0 0 10px; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sub { color:var(--muted); max-width:740px; }
+  .prov { border:1px solid #1b3557; background:#0f1c2e; color:#a9c7e8; border-radius:10px;
+          padding:10px 14px; font:12px/1.6 ui-monospace,Menlo,monospace; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:18px; }
+  .cell { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:14px; }
+  .cell .n { font:700 24px/1 ui-monospace,Menlo,monospace; }
+  .cell .l { font:11px/1.5 ui-monospace,Menlo,monospace; color:#6f7b8a; margin-top:6px; }
+  .cell .n.good { color:var(--green); } .cell .n.mid { color:var(--amber); } .cell .n.bad { color:var(--red); }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font:600 11px/1.3 ui-monospace,Menlo,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .money { font:600 13px/1.4 ui-monospace,Menlo,monospace; }
+  .bar { height:20px; background:#1d242c; border-radius:6px; overflow:hidden; display:flex; margin-top:10px; }
+  .bar i { display:block; height:100%; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font:11px/1.6 ui-monospace,Menlo,monospace; color:#8b96a5; margin-top:8px; }
+  .legend span::before { content:""; display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; }
+  footer { margin-top:44px; padding-top:18px; border-top:1px solid var(--line);
+           font:12px/1.7 ui-monospace,Menlo,monospace; color:#6f7b8a; }
+  code { font:12px/1.5 ui-monospace,Menlo,monospace; background:#1a2028; padding:1px 5px; border-radius:4px; }
+  @media (max-width:720px){ h1{font-size:26px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">hireproof / live roles</div>
+
+  <h1>Live roles for the skills this profile verified.</h1>
+  <p class="sub">The profile on the main page verifies claims against public artifacts. This page is the other half: the roles a hiring platform has open right now for the skills that survived verification. Python, FastAPI and RAG are the three the profile can defend, so those are the three it searches.</p>
+  <div class="prov">Real hirist MCP data, pulled 2026-12-19T09:13:38Z with <code>search_jobs</code>: skills Python, FastAPI, RAG, city Bengaluru, 3 years. Committed as <code>docs/roles.json</code>. No key on this page. Jobs, skills, salaries and application outcomes are real hirist data. Company, institute and person names are fictional in their dataset and are shown here as they came back.</div>
+  <h2>12 roles</h2>
+  <table><thead><tr><th>role</th><th>experience</th><th>band</th><th>skills asked</th></tr></thead><tbody><tr><td><b>Agentic Azure AI Engineer (3-9 yrs)</b><br><span class='sub' style='font-size:12px'>Fernlane Analytics / Bengaluru / Bangalore, Hyderabad</span></td><td class='money'>3 to 9 yrs</td><td class='money'>15 to 80 LPA</td><td class='sub' style='font-size:12px'>Agentic AI, Artificial Intelligence, Azure, FastAPI, Generative AI, LangChain, LLM, Python, RAG, CI/CD, Docker</td></tr><tr><td><b>Applied AI / Multimodal Video AI Engineer - MediaTech Domain (3-7 yrs)</b><br><span class='sub' style='font-size:12px'>Seladex AI / Bengaluru / Bangalore</span></td><td class='money'>3 to 7 yrs</td><td class='money'>28 to 35 LPA</td><td class='sub' style='font-size:12px'>Computer Vision, FastAPI, Generative AI, LLM, Machine Learning, Python, ChatGPT, LangGraph, RAG</td></tr><tr><td><b>AI/ML Engineer - GenAI/RAG (2-6 yrs)</b><br><span class='sub' style='font-size:12px'>Equiworks Fintech / Bengaluru / Bangalore</span></td><td class='money'>2 to 6 yrs</td><td class='money'>20 to 30 LPA</td><td class='sub' style='font-size:12px'>Artificial Intelligence, Generative AI, LangChain, LLM, Machine Learning, Python, RAG, AWS, FastAPI, LangGraph, MLOps</td></tr><tr><td><b>Senior Agentic AI Engineer (2-5 yrs)</b><br><span class='sub' style='font-size:12px'>Indidex Services / Anywhere in India/Multiple Locations</span></td><td class='money'>2 to 5 yrs</td><td class='money'>20 to 30 LPA</td><td class='sub' style='font-size:12px'>Agentic AI, Artificial Intelligence, FastAPI, LLM, Python, RAG, Celery, Kafka, LangChain, RabbitMQ, Redis</td></tr><tr><td><b>AI Agent Orchestration Engineer - Python (3-12 yrs)</b><br><span class='sub' style='font-size:12px'>Dynamind Digital / Anywhere in India/Multiple Locations</span></td><td class='money'>3 to 12 yrs</td><td class='money'>20 to 45 LPA</td><td class='sub' style='font-size:12px'>Agentic AI, Artificial Intelligence, LLM, Python, RAG, VectorDB, FastAPI, LangChain, LangGraph, OpenAI</td></tr><tr><td><b>Full Stack Engineer I/II/III (3-10 yrs)</b><br><span class='sub' style='font-size:12px'>Crestdex / Bengaluru / Bangalore</span></td><td class='money'>3 to 10 yrs</td><td class='money'>8 to 40 LPA</td><td class='sub' style='font-size:12px'>Django, FastAPI, LLM, Python, RAG, SQL Server, VectorDB, Agentic AI, AI Integration</td></tr><tr><td><b>Gen AI Engineer - RAG &amp; Agentic AI (3-8 yrs)</b><br><span class='sub' style='font-size:12px'>Vantatide Systems / Bengaluru / Bangalore, Chennai, Hyderabad, Pune</span></td><td class='money'>3 to 8 yrs</td><td class='money'>20 to 35 LPA</td><td class='sub' style='font-size:12px'>Generative AI, Machine Learning, Python, RAG, Artificial Intelligence, Cloud Computing, FastAPI</td></tr><tr><td><b>Python Developer - Agentic AI &amp; Multi-Agent Systems (3-8 yrs)</b><br><span class='sub' style='font-size:12px'>Vantatide Systems / Bengaluru / Bangalore, Chennai, Hyderabad, Pune</span></td><td class='money'>3 to 8 yrs</td><td class='money'>20 to 35 LPA</td><td class='sub' style='font-size:12px'>Agentic AI, Artificial Intelligence, FastAPI, LLM, Microservices Architecture, Python, RAG, LangChain, LangGraph, OpenAI</td></tr><tr><td><b>Senior Machine Learning Engineer - Voice AI (3-6 yrs)</b><br><span class='sub' style='font-size:12px'>Merimind Group / Bengaluru / Bangalore</span></td><td class='money'>3 to 6 yrs</td><td class='money'>35 to 55 LPA</td><td class='sub' style='font-size:12px'>LLM, Machine Learning, Python, RAG, Conversational AI, FastAPI, Flask, Prompt Engineering</td></tr><tr><td><b>AI/ML Engineer (3-6 yrs)</b><br><span class='sub' style='font-size:12px'>Mosagrid Data / Bengaluru / Bangalore</span></td><td class='money'>3 to 6 yrs</td><td class='money'>15 to 20 LPA</td><td class='sub' style='font-size:12px'>Agentic AI, Artificial Intelligence, LLM, Machine Learning, Python, FastAPI, LangChain, LangGraph, RAG, SQL</td></tr><tr><td><b>AI Navaleaf Ventures (3-5 yrs)</b><br><span class='sub' style='font-size:12px'>Navaleaf Ventures / Bengaluru / Bangalore</span></td><td class='money'>3 to 5 yrs</td><td class='money'>12 to 24 LPA</td><td class='sub' style='font-size:12px'>Artificial Intelligence, Django, FastAPI, Flask, Full Stack, Generative AI, NLP, Python, RAG, Prompt Engineering, VectorDB</td></tr><tr><td><b>Artificial Intelligence Engineer - Python/LLM (2-5 yrs)</b><br><span class='sub' style='font-size:12px'>Parilane Group / Bengaluru / Bangalore</span></td><td class='money'>2 to 5 yrs</td><td class='money'>12 to 28 LPA</td><td class='sub' style='font-size:12px'>Artificial Intelligence, Generative AI, LLM, Prompt Engineering, Python, RAG, VectorDB, Cloud, FastAPI, Flask</td></tr></tbody></table>
+  <p class="sub" style="margin-top:12px">Every band here is published by the employer, not inferred. That is worth noticing next to the profile: a claim is only worth what a reader can check, and a role is only worth what it will say out loud about pay.</p>
+
+  <footer>Built by <a href='https://github.com/ByteTrooper/hireproof'>hireproof</a>. Data: real hirist MCP output. <a href='index.html'>The profile</a> / <a href='https://bytetrooper.github.io/builds/'>All builds</a>.</footer>
+</div>
+</body>
+</html>
